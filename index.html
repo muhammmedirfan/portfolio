@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammed Irfan | Cyber Security Professional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Terminal/Hacker Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent: #00ff41; /* Matrix Green */
+            --accent-dim: rgba(0, 255, 65, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #000000;
+            color: var(--text-primary);
+            font-family: 'Fira Code', monospace; /* Terminal style font */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Matrix Background Canvas */
+        #matrix-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        /* Container: NO BOX, just a layout wrapper */
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        /* Invisible "Spotlight" to dim the matrix behind the text for readability */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw; height: 100vh;
+            max-width: 700px; max-height: 700px;
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 40%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Profile Image with HUD targeting ring */
+        .profile-img-container {
+            position: relative;
+            width: 140px; height: 140px;
+            margin: 0 auto 30px;
+        }
+
+        .profile-img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+        }
+
+        /* Rotating dashed outer ring for a tech/HUD feel */
+        .profile-img-container::after {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px;
+            right: -10px; bottom: -10px;
+            border: 1px dashed var(--accent-dim);
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .status-indicator {
+            position: absolute;
+            bottom: 5px; right: 5px;
+            width: 18px; height: 18px;
+            background-color: #10b981;
+            border: 2px solid #000;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        /* Typography */
+        .terminal-tag {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        h1 { 
+            font-size: 2rem; 
+            margin-bottom: 15px; 
+            font-weight: 700; 
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+
+        .description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        .description span { 
+            color: var(--text-primary); 
+            font-weight: 600; 
+        }
+
+        /* CV Download Button (Terminal Style) */
+        .cv-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: transparent;
+            color: var(--accent);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--accent);
+            /* Sharp corners for terminal look */
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); 
+        }
+
+        .cv-btn:hover {
+            background-color: var(--accent);
+            color: #000000;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+        }
+
+        /* Social Links (Minimalist HUD style) */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .social-btn:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+
+        .social-btn.tryhackme {
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #475569;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.5rem; }
+            .description { font-size: 0.8rem; }
+            .social-links { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix-bg"></canvas>
+
+    <div class="container">
+        <div class="profile-img-container">
+            <img src="profile.jpg" alt="Muhammed Irfan" class="profile-img">
+            <div class="status-indicator" title="Open to Opportunities"></div>
+        </div>
+        
+        <div class="terminal-tag">// SYSTEM.USER.IDENTIFIED</div>
+        <h1>Muhammed Irfan</h1>
+        
+        <!-- ✅ UPDATED: Added B.Tech Computer Science (Cyber Security) -->
+        <p class="description">
+            <span>B.Tech Computer Science (Cyber Security)</span> | Ethical Hacking | VAPT | Web Pentesting | Vulnerability Assessment
+        </p>
+
+        <!-- 🛠️ IMPORTANT: Change 'Muhammed_Irfan_Resume.pdf' to your actual PDF file name -->
+        <a href="Muhammed_Irfan_Resume.pdf" download class="cv-btn">
+            <i class="fas fa-terminal"></i> ./download_resume
+        </a>
+
+        <div class="social-links">
+            <!-- 🛠️ TODO: Replace with your actual profile URLs -->
+            <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank" class="social-btn" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            
+            <a href="https://github.com/YOUR_GITHUB" target="_blank" class="social-btn" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            
+            <a href="https://medium.com/@YOUR_MEDIUM" target="_blank" class="social-btn" title="Medium Blog">
+                <i class="fab fa-medium"></i>
+            </a>
+            
+            <!-- ✅ UPDATED: Changed to fa-cloud to better match the official TryHackMe motif -->
+            <a href="https://tryhackme.com/p/YOUR_TRYHACKME" target="_blank" class="social-btn tryhackme" title="TryHackMe">
+                <i class="fas fa-cloud"></i> TryHackMe
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 MUHAMMED IRFAN // SECURING THE DIGITAL FRONTIER</p>
+        </div>
+    </div>
+
+    <!-- Matrix Rain Script -->
+    <script>
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const charArray = chars.split('');
+        
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.random() * -100;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff41'; 
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = charArray[Math.floor(Math.random() * charArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 33);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
